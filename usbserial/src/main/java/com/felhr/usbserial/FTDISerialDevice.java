@@ -127,6 +127,25 @@ public class FTDISerialDevice extends UsbSerialDevice
         if(ret)
         {
             // Initialize UsbRequest
+            // --- Begin setting latency to 2ms
+            try {
+                if (connection != null && mInterface != null) {
+                    // Request Type: 0x40 (Vendor Direct: Host-to-Device)
+                    // Request ID:   0x09 (SIO_SET_LATENCY_TIMER_REQUEST)
+                    int latencyValue = 2;
+                    int targetInterfaceId = mInterface.getId();
+                    int result = connection.controlTransfer(0x40, 0x09, latencyValue, targetInterfaceId, null, 0, 2000);
+                    if (result >= 0) {
+                        Log.i("FTDI", latencyValue + "ms latency set for Interface ID: " + targetInterfaceId);
+                    } else {
+                        Log.w("FTDI", "Set latency error code " + result + " for Interface ID: " + targetInterfaceId);
+                    }
+                }
+            } catch (Exception e) {
+                Log.e("FTDI", "Set latency failed", e);
+            }
+            // --- End setting latency to 2ms ---
+
             UsbRequest requestIN = new SafeUsbRequest();
             requestIN.initialize(connection, inEndpoint);
 
