@@ -133,7 +133,7 @@ public class FTDISerialDevice extends UsbSerialDevice
                     // Request Type: 0x40 (Vendor Direct: Host-to-Device)
                     // Request ID:   0x09 (SIO_SET_LATENCY_TIMER_REQUEST)
                     int latencyValue = 2;
-                    int targetInterfaceId = mInterface.getId();
+                    int targetInterfaceId = mInterface.getId() + 1;
                     int result = connection.controlTransfer(0x40, 0x09, latencyValue, targetInterfaceId, null, 0, 2000);
                     if (result >= 0) {
                         Log.i("FTDI", latencyValue + "ms latency set for Interface ID: " + targetInterfaceId);
